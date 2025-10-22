@@ -1,0 +1,25 @@
+@model SkyTravel.Models.Flight
+
+@{
+    ViewData["Title"] = "Eliminar vuelo";
+}
+
+<h2>¿Estás seguro de eliminar este vuelo?</h2>
+
+<div class="card">
+    <div class="card-body">
+        <h4>@Model.Code</h4>
+        <p><strong>Origen:</strong> @Model.Origin</p>
+        <p><strong>Destino:</strong> @Model.Destination</p>
+        <p><strong>Salida:</strong> @Model.Departure</p>
+        <p><strong>Llegada:</strong> @Model.Arrival</p>
+        <p><strong>Asientos Totales:</strong> @Model.TotalSeats</p>
+        <p><strong>Asientos Disponibles:</strong> @Model.AvailableSeats</p>
+
+        <form asp-action="DeleteConfirmed" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Eliminar</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

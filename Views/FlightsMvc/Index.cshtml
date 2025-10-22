@@ -1,0 +1,44 @@
+@model IEnumerable<SkyTravel.Models.Flight>
+
+@{
+ViewData["Title"] = "Lista de vuelos";
+}
+
+<h1 class="mb-3">✈️ Lista de vuelos</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">➕ Agregar vuelo</a>
+</p>
+
+<table class="table table-striped">
+    <thead class="table-dark">
+    <tr>
+        <th>Código</th>
+        <th>Origen</th>
+        <th>Destino</th>
+        <th>Salida</th>
+        <th>Llegada</th>
+        <th>Asientos Totales</th>
+        <th>Asientos Disponibles</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+    <tr>
+        <td>@item.Code</td>
+        <td>@item.Origin</td>
+        <td>@item.Destination</td>
+        <td>@item.Departure.ToString("g")</td>
+        <td>@item.Arrival.ToString("g")</td>
+        <td>@item.TotalSeats</td>
+        <td>@item.AvailableSeats</td>
+        <td>
+            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">✏️ Editar</a>
+            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">🗑 Eliminar</a>
+        </td>
+    </tr>
+    }
+    </tbody>
+</table>
